@@ -1,0 +1,287 @@
+<!--  <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>	
+<title>Ahaar</title>
+<link href="https://fonts.cdnfonts.com/css/amoera" rel="stylesheet">
+</head>
+                
+<style>
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'amoera', sans-serif;
+    }
+
+    .header-title {
+      font-size: 20px;
+    }
+
+    .btn button {
+      background-color: #fff;
+      color: #333;
+      border: none;
+      padding: 8px 16px;
+      margin-left: 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: bold;
+      font-family: 'amoera', sans-serif;
+    }
+
+    .btn button:hover {
+     
+      background-color:blue;
+      color:white;
+    }
+
+    main {
+      min-height: 80vh;
+      padding: 40px;
+      text-align: center;
+      font-family: 'amoera', sans-serif;
+     
+      
+    }
+
+    footer {
+      background-color: #f1f1f1;
+      padding: 15px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    footer span {
+      display: block;
+      margin: 5px 0;
+    }
+ 
+  </style>
+</head>
+<body>
+
+
+  <header>
+    <div class="header-title">Ahaar</div>
+    <div class="btn">
+      <button onclick="location.href='signup.html'">Signup</button>
+      <button onclick="location.href='login.html'">Login</button>
+    </div>
+  </header>
+
+ 
+  <main>
+  
+  <div id="content">
+    <h1>Welcome to Ahaar</h1>
+    <p>This is a simple page layout SIGN UP</p>
+    </div>
+    <video autoplay loop muted height="100%" width="100%">
+  <source src="Asserts/ahaar.mp4" type="video/mp4">
+  </video>
+  </main>
+  
+
+  <footer>
+    <span>Email: theahaar@gmail.com</span>
+    <span>Phone: +91-8978386563</span>
+  </footer>
+
+</body>
+</html>
+-->
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahaar — Ultra Cinematic</title>
+<link href="https://fonts.cdnfonts.com/css/amoera" rel="stylesheet">
+<style>
+  :root{
+    --glass: rgba(255,255,255,.08);
+    --blur: 14px;
+    --ring: rgba(255,255,255,.22);
+    --brand: #ffd166;
+    --signup1:#ff512f; --signup2:#dd2476; /* orange→pink */
+    --login1:#36d1dc; --login2:#5b86e5;   /* cyan→indigo */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#000;color:#fff;font-family:'amoera',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;overflow:hidden}
+
+  /* ==== BACKDROP LAYER (no zoom, no crop) ==== */
+  .stage{position:fixed;inset:0;background:#000;}
+  video.bg{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;background:#000} /* contain -> no crop/no zoom */
+  /* soft vignette to keep video readable while not blocking */
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 140% at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,.38) 80%, rgba(0,0,0,.65) 100%)}
+
+  /* animated neon perimeter frame (unique look) */
+  .perimeter{position:fixed;inset:1.1rem;border-radius:22px;pointer-events:none}
+  .perimeter::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from 0deg, #ff9f1c, #ff2d55, #7b61ff, #00d1ff, #00ff95, #ff9f1c);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 8s linear infinite}
+  @keyframes spin{to{transform:rotate(1turn)}}
+
+  /* ==== EDGE UI ==== */
+  header.edge{position:fixed;top:1.1rem;left:1.1rem;display:flex;align-items:center;gap:.9rem;z-index:10}
+  .brand-pill{display:flex;align-items:center;gap:.6rem;padding:.55rem .85rem;border-radius:999px;background:var(--glass);backdrop-filter:blur(var(--blur));border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 28px rgba(0,0,0,.35) inset, 0 10px 20px rgba(0,0,0,.25)}
+  .logo-dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--brand);box-shadow:0 0 12px var(--brand)}
+  .brand{font-weight:700;letter-spacing:1.5px}
+
+  /* vertical control rail on right */
+  .rail{position:fixed;top:50%;right:1.1rem;transform:translateY(-50%);display:flex;flex-direction:column;gap:.9rem;z-index:10}
+  .glass{background:var(--glass);backdrop-filter:blur(var(--blur));border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 28px rgba(0,0,0,.35) inset, 0 12px 24px rgba(0,0,0,.25);}
+  .rail card{display:block}
+  .rail .stack{display:flex;flex-direction:column;gap:.7rem;padding:.8rem;border-radius:20px}
+
+  .btn{--g1:#fff;--g2:#fff;display:inline-flex;align-items:center;justify-content:center;min-width:8.8rem;height:42px;padding:0 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-weight:700;letter-spacing:.4px;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--g1),var(--g2));position:relative;isolation:isolate}
+  .btn::after{content:"";position:absolute;inset:-2px;border-radius:inherit;opacity:.8;background:radial-gradient(120% 120% at 50% -10%, rgba(255,255,255,.35), rgba(255,255,255,0));filter:blur(8px);transition:opacity .35s ease}
+  .btn:hover::after{opacity:1}
+  .btn:hover{border-color:rgba(255,255,255,.35)}
+  .btn span{mix-blend:screen}
+
+  .btn.signup{--g1:var(--signup1);--g2:var(--signup2)}
+  .btn.login{--g1:var(--login1);--g2:var(--login2)}
+
+  /* bottom-left whisper text */
+  .whisper{position:fixed;left:1.6rem;bottom:1.4rem;max-width:34ch;line-height:1.35;font-size:1.02rem;color:rgba(255,255,255,.85);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .whisper .accent{color:var(--brand);text-shadow:0 0 12px var(--brand)}
+
+  /* footer microdata bottom-right */
+  footer.meta{position:fixed;right:1.6rem;bottom:1.1rem;display:flex;flex-direction:column;gap:.15rem;font-size:.9rem;color:rgba(255,255,255,.75);text-align:right}
+
+  /* cursor ring */
+  .ring{position:fixed;inset:auto;pointer-events:none;width:26px;height:26px;border:1px solid var(--ring);border-radius:50%;transform:translate(-50%,-50%);mix-blend:screen;z-index:9999;transition:width .15s ease,height .15s ease, border-color .15s ease}
+
+  /* floating orbs (edge-only) */
+  .orb{position:fixed;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(.4px);opacity:.75;pointer-events:none}
+
+  /* accessibility */
+  @media (prefers-reduced-motion:reduce){
+    .perimeter::before{animation:none}
+    .ring{display:none}
+  }
+
+  /* tiny screens: keep everything usable */
+  @media (max-width: 540px){
+    .btn{min-width:7.4rem;height:40px}
+    .rail{right:.8rem}
+    .whisper{left:1rem;right:1rem;max-width:unset}
+    .perimeter{inset:.6rem}
+  }
+</style>
+</head>
+<body>
+  <!-- BACKDROP -->
+  <div class="stage">
+    <video class="bg" autoplay loop muted playsinline>
+      <source src="Asserts/ahaar.mp4" type="video/mp4" />
+    </video>
+    <div class="vignette"></div>
+  </div>
+  <div class="perimeter" aria-hidden="true"></div>
+
+  <!-- EDGE UI -->
+  <header class="edge">
+    <div class="brand-pill glass">
+      <div class="logo-dot" aria-hidden="true"></div>
+      <div class="brand">Ahaar</div>
+    </div>
+  </header>
+
+  <aside class="rail">
+    <div class="stack glass" id="magnet-area">
+      <a class="btn signup" href="signup.html"><span>Sign&nbsp;Up</span></a>
+      <a class="btn login" href="login.html"><span>Log&nbsp;In</span></a>
+    </div>
+  </aside>
+
+  <div class="whisper" id="whisper">
+    Taste the city in every bite. <span class="accent">Simple ordering.</span> Fast delivery. Pure joy.
+  </div>
+
+  <footer class="meta">
+    <span>Email: theahaar@gmail.com</span>
+    <span>Phone: +91‑8978386563</span>
+  </footer>
+
+  <!-- Cursor ring + Orbs + Parallax (no zoom) -->
+  <div class="ring" id="ring"></div>
+  <script>
+    // --- custom cursor ring ---
+    const ring = document.getElementById('ring');
+    window.addEventListener('pointermove', e=>{
+      ring.style.left = e.clientX + 'px';
+      ring.style.top  = e.clientY + 'px';
+    });
+    ['a','.btn'].forEach(sel=>{
+      document.querySelectorAll(sel).forEach(el=>{
+        el.addEventListener('pointerenter',()=>{ring.style.width='36px';ring.style.height='36px'; ring.style.borderColor='rgba(255,255,255,.5)';});
+        el.addEventListener('pointerleave',()=>{ring.style.width='26px';ring.style.height='26px'; ring.style.borderColor='rgba(255,255,255,.22)';});
+      });
+    });
+
+    // --- magnetic buttons (translate slightly toward cursor, no scaling) ---
+    const area = document.getElementById('magnet-area');
+    area.addEventListener('mousemove', e=>{
+      const rect = area.getBoundingClientRect();
+      const cx = e.clientX - rect.left; const cy = e.clientY - rect.top;
+      area.querySelectorAll('.btn').forEach(btn=>{
+        const r = btn.getBoundingClientRect();
+        const bx = r.left - rect.left + r.width/2; const by = r.top - rect.top + r.height/2;
+        const dx = (cx - bx) * 0.08; const dy = (cy - by) * 0.08;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+    });
+    area.addEventListener('mouseleave',()=>{
+      area.querySelectorAll('.btn').forEach(btn=> btn.style.transform = 'translate(0,0)');
+    });
+
+    // --- floating edge orbs (unique, stay off center) ---
+    const orbs = Array.from({length: 14}).map(()=>{
+      const el = document.createElement('div'); el.className='orb'; document.body.appendChild(el); return {el,x:0,y:0,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3};
+    });
+    function placeOrb(o){
+      const w = innerWidth, h = innerHeight; let x,y;
+      // keep to edges
+      const margin = Math.min(w,h)*0.24;
+      do{ x = Math.random()*w; y = Math.random()*h; } while(x>margin && x<w-margin && y>margin && y<h-margin);
+      o.x=x; o.y=y; o.el.style.left=x+'px'; o.el.style.top=y+'px';
+    }
+    orbs.forEach(placeOrb);
+    (function tick(){
+      for(const o of orbs){
+        o.x+=o.vx; o.y+=o.vy;
+        if(o.x<6||o.x>innerWidth-6) o.vx*=-1; if(o.y<6||o.y>innerHeight-6) o.vy*=-1;
+        o.el.style.transform = `translate(${o.x}px, ${o.y}px)`;
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // --- gentle parallax for edge elements (no video scaling) ---
+    const whisper = document.getElementById('whisper');
+    window.addEventListener('pointermove', e=>{
+      const dx = (e.clientX / innerWidth - .5); const dy = (e.clientY / innerHeight - .5);
+      whisper.style.transform = `translate(${dx*10}px, ${dy*8}px)`;
+      document.querySelector('.brand-pill').style.transform = `translate(${dx*6}px, ${dy*4}px)`;
+    });
+  </script>
+</body>
+</html>
